@@ -15,8 +15,8 @@ This checklist records the completed independent reproduction and the next resea
 - [x] Write formal report, per-case machine-readable comparison, environment record, and integrity manifest.
 - [x] Keep the execution checkout separate from this repository contribution checkout.
 - [x] Make no changes to existing fixtures, schemas, or normative SPP 0.1 semantics.
-- [ ] Publish `research/mutation-discrimination` and open a draft PR for maintainer review.
-- [ ] Post the technical reproduction update to coordination issue #1 with the draft PR link.
+- [x] Publish `research/mutation-discrimination` and open draft PR #2 for maintainer review.
+- [x] Post the technical reproduction update to coordination issue #1 with the draft PR link.
 
 ## Follow-on research gates
 
