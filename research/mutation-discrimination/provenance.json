@@ -1,0 +1,49 @@
+{
+  "record_version": 1,
+  "stewardship": "PlaceAuth Foundation research; separate from PlaceAuth Technologies, LLC",
+  "execution_date": "2026-12-04",
+  "external": {
+    "repository": "https://github.com/hippoley/SpatialRuntime",
+    "revision": "5b43f8d234945e8d102df8e248877fa46c0584b8",
+    "workflow_run_id": 47311070933,
+    "workflow_run_url": "https://github.com/hippoley/SpatialRuntime/actions/runs/47311070933",
+    "artifact_id": 15829111722,
+    "artifact_name": "placeauth-mutation-report",
+    "artifact_sha256_published": "f8917e5265461ae72f2f3389c5b625c4e473a2a46969bb441333f908cdb8b345",
+    "artifact_sha256_downloaded": "f8917e5265461ae72f2f3389c5b625c4e473a2a46969bb441333f908cdb8b345",
+    "runner": "Ubuntu 26.04, CPython 3.11.18"
+  },
+  "independent": {
+    "runner": "Windows 64-bit, CPython 3.11.9",
+    "toolkit": {
+      "repository": "https://github.com/placeauth/spp-conformance-toolkit",
+      "revision": "6bf6a3b2126e9796a7848fb4d22dd3e9d3e2acfc",
+      "clean_before_and_after": true
+    },
+    "protocol": {
+      "repository": "https://github.com/placeauth/spatial-policy-protocol",
+      "revision": "4eb3aa9687211ba59921940d4a2ea097b6ff92b6",
+      "clean_before_and_after": true
+    },
+    "runner_repository": "https://github.com/hippoley/SpatialRuntime",
+    "runner_revision": "5b43f8d234945e8d102df8e248877fa46c0584b8",
+    "dependencies": {
+      "PyYAML": "6.0.2",
+      "jsonschema": "4.23.0",
+      "referencing": "0.35.1",
+      "attrs": "24.2.0",
+      "jsonschema-specifications": "2024.10.1",
+      "rpds-py": "0.20.1"
+    }
+  },
+  "results": {
+    "cases": 72,
+    "baseline": "18 passed, 0 failed",
+    "M01": "12 passed, 6 failed",
+    "M02": "17 passed, 1 failed",
+    "M03": "17 passed, 1 failed",
+    "all_per_case_results_and_diagnostics_match": true,
+    "all_evaluator_source_hashes_match": true,
+    "normalization_fields": ["decision_id", "evaluated_at"]
+  }
+}

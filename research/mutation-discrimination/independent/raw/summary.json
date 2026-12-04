@@ -1,0 +1,48 @@
+{
+  "toolkit": "6bf6a3b2126e9796a7848fb4d22dd3e9d3e2acfc",
+  "upstream": "4eb3aa9687211ba59921940d4a2ea097b6ff92b6",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "dependencies": {
+    "PyYAML": "6.0.2",
+    "jsonschema": "4.23.0",
+    "referencing": "0.35.1"
+  },
+  "status": "complete",
+  "runs": {
+    "baseline": {
+      "source_sha256": "b8c1fb0bb3cfc0281734d987e2a8f61dc1a42861df21fb0f894c89120be46efc",
+      "passed": 18,
+      "failed": 0,
+      "detecting_fixtures": []
+    },
+    "M01": {
+      "source_sha256": "f454af410441282bbc52beef77ccbfb47fffef2ce8ee15273b428c020572653a",
+      "passed": 12,
+      "failed": 6,
+      "detecting_fixtures": [
+        "nearest-deny",
+        "conditional-missing",
+        "conditional-partial",
+        "conditional-satisfied",
+        "document-order",
+        "actor-attributes"
+      ]
+    },
+    "M02": {
+      "source_sha256": "0cd51ae253ef36e3fb3b06f75afeae529ec60cd4a85fd6189b2b35a43a45e38b",
+      "passed": 17,
+      "failed": 1,
+      "detecting_fixtures": [
+        "obligation-preserved"
+      ]
+    },
+    "M03": {
+      "source_sha256": "e54b5dc9a7c69844499262d120429ddeab9e7b0c0825b915d4ca012320a71373",
+      "passed": 17,
+      "failed": 1,
+      "detecting_fixtures": [
+        "default-deny"
+      ]
+    }
+  }
+}

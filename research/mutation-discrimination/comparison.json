@@ -1,0 +1,458 @@
+{
+  "comparison_version": 1,
+  "scope": "fixture parity and diagnostics for one pinned reference evaluator; not independent evaluator validation or certification",
+  "external_summary_sha256": "3c0087a5c236df2aff140fc5a60c04ccba49f2f20c0d3d9224741657cbcf57a3",
+  "independent_summary_sha256": "11837db489758f17abeeceff6887d90690cc1f95a47a62cbdace8c841451fef7",
+  "inputs_match_exactly": true,
+  "pinned_revisions_match": true,
+  "external_status": "complete",
+  "independent_status": "complete",
+  "both_statuses_complete": true,
+  "normalization": {
+    "fields": [
+      "decision_id",
+      "evaluated_at"
+    ],
+    "purpose": "decision UUID and evaluated_at are generated per execution; only these two fields are normalized for semantic comparison",
+    "raw_outputs_preserved": true,
+    "independent_generated_values": {
+      "decision_id": {
+        "present_and_valid": 56,
+        "distinct_values": 56
+      },
+      "evaluated_at": {
+        "present_and_valid": 56,
+        "distinct_values": 40
+      }
+    }
+  },
+  "external_python": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+  "independent_python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "external_dependencies": {
+    "PyYAML": "6.0.2",
+    "jsonschema": "4.23.0",
+    "referencing": "0.35.1"
+  },
+  "independent_dependencies": {
+    "PyYAML": "6.0.2",
+    "jsonschema": "4.23.0",
+    "referencing": "0.35.1"
+  },
+  "runs": {
+    "baseline": {
+      "cases_compared": 18,
+      "semantic_output_matches": 18,
+      "semantic_output_mismatches": [],
+      "comparator_diagnostics_match_exactly": true,
+      "external_totals": {
+        "passed": 18,
+        "failed": 0,
+        "detecting_fixtures": []
+      },
+      "independent_totals": {
+        "passed": 18,
+        "failed": 0,
+        "detecting_fixtures": []
+      },
+      "evaluator_source_sha256_match": true,
+      "evaluator_source_sha256": "b8c1fb0bb3cfc0281734d987e2a8f61dc1a42861df21fb0f894c89120be46efc",
+      "totals_match": true,
+      "generated_fields_with_different_raw_values": {
+        "decision_id": 14,
+        "evaluated_at": 14
+      },
+      "match": true,
+      "case_comparisons": [
+        {
+          "case_id": "actor-attributes",
+          "semantic_match": true
+        },
+        {
+          "case_id": "actor-type",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-missing",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-partial",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-satisfied",
+          "semantic_match": true
+        },
+        {
+          "case_id": "context-fallback",
+          "semantic_match": true
+        },
+        {
+          "case_id": "cyclic-policy",
+          "semantic_match": true
+        },
+        {
+          "case_id": "default-deny",
+          "semantic_match": true
+        },
+        {
+          "case_id": "document-order",
+          "semantic_match": true
+        },
+        {
+          "case_id": "inheritance",
+          "semantic_match": true
+        },
+        {
+          "case_id": "nearest-deny",
+          "semantic_match": true
+        },
+        {
+          "case_id": "obligation-preserved",
+          "semantic_match": true
+        },
+        {
+          "case_id": "opaque-space-id",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unknown-space",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unrelated-inheritance",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unsupported-version",
+          "semantic_match": true
+        },
+        {
+          "case_id": "wildcard",
+          "semantic_match": true
+        },
+        {
+          "case_id": "wildcard-request",
+          "semantic_match": true
+        }
+      ]
+    },
+    "M01": {
+      "cases_compared": 18,
+      "semantic_output_matches": 18,
+      "semantic_output_mismatches": [],
+      "comparator_diagnostics_match_exactly": true,
+      "external_totals": {
+        "passed": 12,
+        "failed": 6,
+        "detecting_fixtures": [
+          "nearest-deny",
+          "conditional-missing",
+          "conditional-partial",
+          "conditional-satisfied",
+          "document-order",
+          "actor-attributes"
+        ]
+      },
+      "independent_totals": {
+        "passed": 12,
+        "failed": 6,
+        "detecting_fixtures": [
+          "nearest-deny",
+          "conditional-missing",
+          "conditional-partial",
+          "conditional-satisfied",
+          "document-order",
+          "actor-attributes"
+        ]
+      },
+      "evaluator_source_sha256_match": true,
+      "evaluator_source_sha256": "f454af410441282bbc52beef77ccbfb47fffef2ce8ee15273b428c020572653a",
+      "totals_match": true,
+      "generated_fields_with_different_raw_values": {
+        "decision_id": 14,
+        "evaluated_at": 14
+      },
+      "match": true,
+      "case_comparisons": [
+        {
+          "case_id": "actor-attributes",
+          "semantic_match": true
+        },
+        {
+          "case_id": "actor-type",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-missing",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-partial",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-satisfied",
+          "semantic_match": true
+        },
+        {
+          "case_id": "context-fallback",
+          "semantic_match": true
+        },
+        {
+          "case_id": "cyclic-policy",
+          "semantic_match": true
+        },
+        {
+          "case_id": "default-deny",
+          "semantic_match": true
+        },
+        {
+          "case_id": "document-order",
+          "semantic_match": true
+        },
+        {
+          "case_id": "inheritance",
+          "semantic_match": true
+        },
+        {
+          "case_id": "nearest-deny",
+          "semantic_match": true
+        },
+        {
+          "case_id": "obligation-preserved",
+          "semantic_match": true
+        },
+        {
+          "case_id": "opaque-space-id",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unknown-space",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unrelated-inheritance",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unsupported-version",
+          "semantic_match": true
+        },
+        {
+          "case_id": "wildcard",
+          "semantic_match": true
+        },
+        {
+          "case_id": "wildcard-request",
+          "semantic_match": true
+        }
+      ]
+    },
+    "M02": {
+      "cases_compared": 18,
+      "semantic_output_matches": 18,
+      "semantic_output_mismatches": [],
+      "comparator_diagnostics_match_exactly": true,
+      "external_totals": {
+        "passed": 17,
+        "failed": 1,
+        "detecting_fixtures": [
+          "obligation-preserved"
+        ]
+      },
+      "independent_totals": {
+        "passed": 17,
+        "failed": 1,
+        "detecting_fixtures": [
+          "obligation-preserved"
+        ]
+      },
+      "evaluator_source_sha256_match": true,
+      "evaluator_source_sha256": "0cd51ae253ef36e3fb3b06f75afeae529ec60cd4a85fd6189b2b35a43a45e38b",
+      "totals_match": true,
+      "generated_fields_with_different_raw_values": {
+        "decision_id": 14,
+        "evaluated_at": 14
+      },
+      "match": true,
+      "case_comparisons": [
+        {
+          "case_id": "actor-attributes",
+          "semantic_match": true
+        },
+        {
+          "case_id": "actor-type",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-missing",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-partial",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-satisfied",
+          "semantic_match": true
+        },
+        {
+          "case_id": "context-fallback",
+          "semantic_match": true
+        },
+        {
+          "case_id": "cyclic-policy",
+          "semantic_match": true
+        },
+        {
+          "case_id": "default-deny",
+          "semantic_match": true
+        },
+        {
+          "case_id": "document-order",
+          "semantic_match": true
+        },
+        {
+          "case_id": "inheritance",
+          "semantic_match": true
+        },
+        {
+          "case_id": "nearest-deny",
+          "semantic_match": true
+        },
+        {
+          "case_id": "obligation-preserved",
+          "semantic_match": true
+        },
+        {
+          "case_id": "opaque-space-id",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unknown-space",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unrelated-inheritance",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unsupported-version",
+          "semantic_match": true
+        },
+        {
+          "case_id": "wildcard",
+          "semantic_match": true
+        },
+        {
+          "case_id": "wildcard-request",
+          "semantic_match": true
+        }
+      ]
+    },
+    "M03": {
+      "cases_compared": 18,
+      "semantic_output_matches": 18,
+      "semantic_output_mismatches": [],
+      "comparator_diagnostics_match_exactly": true,
+      "external_totals": {
+        "passed": 17,
+        "failed": 1,
+        "detecting_fixtures": [
+          "default-deny"
+        ]
+      },
+      "independent_totals": {
+        "passed": 17,
+        "failed": 1,
+        "detecting_fixtures": [
+          "default-deny"
+        ]
+      },
+      "evaluator_source_sha256_match": true,
+      "evaluator_source_sha256": "e54b5dc9a7c69844499262d120429ddeab9e7b0c0825b915d4ca012320a71373",
+      "totals_match": true,
+      "generated_fields_with_different_raw_values": {
+        "decision_id": 14,
+        "evaluated_at": 14
+      },
+      "match": true,
+      "case_comparisons": [
+        {
+          "case_id": "actor-attributes",
+          "semantic_match": true
+        },
+        {
+          "case_id": "actor-type",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-missing",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-partial",
+          "semantic_match": true
+        },
+        {
+          "case_id": "conditional-satisfied",
+          "semantic_match": true
+        },
+        {
+          "case_id": "context-fallback",
+          "semantic_match": true
+        },
+        {
+          "case_id": "cyclic-policy",
+          "semantic_match": true
+        },
+        {
+          "case_id": "default-deny",
+          "semantic_match": true
+        },
+        {
+          "case_id": "document-order",
+          "semantic_match": true
+        },
+        {
+          "case_id": "inheritance",
+          "semantic_match": true
+        },
+        {
+          "case_id": "nearest-deny",
+          "semantic_match": true
+        },
+        {
+          "case_id": "obligation-preserved",
+          "semantic_match": true
+        },
+        {
+          "case_id": "opaque-space-id",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unknown-space",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unrelated-inheritance",
+          "semantic_match": true
+        },
+        {
+          "case_id": "unsupported-version",
+          "semantic_match": true
+        },
+        {
+          "case_id": "wildcard",
+          "semantic_match": true
+        },
+        {
+          "case_id": "wildcard-request",
+          "semantic_match": true
+        }
+      ]
+    }
+  },
+  "overall_match": true
+}
