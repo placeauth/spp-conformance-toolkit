@@ -1,0 +1,20 @@
+{
+  "id": 15829111722,
+  "node_id": "MDg6QXJ0aWZhY3QxNTgyOTExMTcyMg==",
+  "name": "placeauth-mutation-report",
+  "size_in_bytes": 10466,
+  "url": "https://api.github.com/repos/hippoley/SpatialRuntime/actions/artifacts/15829111722",
+  "archive_download_url": "https://api.github.com/repos/hippoley/SpatialRuntime/actions/artifacts/15829111722/zip",
+  "expired": false,
+  "digest": "sha256:f8917e5265461ae72f2f3389c5b625c4e473a2a46969bb441333f908cdb8b345",
+  "created_at": "2026-12-04T09:55:45Z",
+  "updated_at": "2026-12-04T09:55:45Z",
+  "expires_at": "2027-03-04T09:55:35Z",
+  "workflow_run": {
+    "id": 47311070933,
+    "repository_id": 1406994742,
+    "head_repository_id": 1406994742,
+    "head_branch": "experiment/placeauth-mutation-discrimination",
+    "head_sha": "5b43f8d234945e8d102df8e248877fa46c0584b8"
+  }
+}
