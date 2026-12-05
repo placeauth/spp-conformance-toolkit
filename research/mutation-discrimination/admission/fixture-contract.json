@@ -1,0 +1,30 @@
+{
+  "fixture_sha256": "61574ab4005b3618f1c1e1d56cca78d9bc264309b8ab46afb7b52b6d54cd9c9b",
+  "ordered_ids": [
+    "inheritance",
+    "nearest-deny",
+    "wildcard",
+    "conditional-missing",
+    "conditional-partial",
+    "conditional-satisfied",
+    "obligation-preserved",
+    "unrelated-inheritance",
+    "default-deny",
+    "document-order",
+    "context-fallback",
+    "actor-type",
+    "actor-attributes",
+    "opaque-space-id",
+    "unknown-space",
+    "unsupported-version",
+    "wildcard-request",
+    "cyclic-policy"
+  ],
+  "explicit_rejections": [
+    "unknown-space",
+    "unsupported-version",
+    "wildcard-request",
+    "cyclic-policy"
+  ],
+  "matches": true
+}
