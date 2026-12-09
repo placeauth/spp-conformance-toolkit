@@ -1,0 +1,2953 @@
+{
+  "suite_version": "0.1.0",
+  "upstream_commit": "4eb3aa9687211ba59921940d4a2ea097b6ff92b6",
+  "suite_sha256": "9cbace8695aa90d5272dce481a32eebe181a660b6da174404780dcc6a77323f0",
+  "cases": [
+    {
+      "id": "inheritance",
+      "section": "4.3-7",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:inheritance",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "lobby",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "nearest-deny",
+      "section": "4.7",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:nearest-deny",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "staff-room",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "wildcard",
+      "section": "3.3,4.5",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:wildcard",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "lobby",
+        "action": {
+          "family": "movement",
+          "name": "dock"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "conditional-missing",
+      "section": "4.8",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:conditional-missing",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "service-desk",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "conditional-partial",
+      "section": "4.8",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:conditional-partial",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "service-desk",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {}
+      },
+      "verified_authorizations": [
+        "escort"
+      ]
+    },
+    {
+      "id": "conditional-satisfied",
+      "section": "4.8",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:conditional-satisfied",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "service-desk",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {}
+      },
+      "verified_authorizations": [
+        "escort",
+        "appointment"
+      ]
+    },
+    {
+      "id": "obligation-preserved",
+      "section": "3.6",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:obligation-preserved",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "service-desk",
+        "action": {
+          "family": "sensing",
+          "name": "video_capture"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "unrelated-inheritance",
+      "section": "4.7",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:unrelated-inheritance",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "staff-room",
+        "action": {
+          "family": "sensing",
+          "name": "lidar"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "default-deny",
+      "section": "4.9",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:default-deny",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "lobby",
+        "action": {
+          "family": "sensing",
+          "name": "thermal"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "document-order",
+      "section": "4.6",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:document-order",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "reading-room",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {
+          "purpose": "maintenance"
+        }
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "context-fallback",
+      "section": "4.4",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:context-fallback",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "reading-room",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {
+          "purpose": "delivery"
+        }
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "actor-type",
+      "section": "3.1,4.4",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:actor-type",
+        "actor": {
+          "id": "fixture:other",
+          "type": "visitor"
+        },
+        "space": "lobby",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "actor-attributes",
+      "section": "3.1,4.4",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:actor-attributes",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot",
+          "attributes": {
+            "mode": "quiet"
+          }
+        },
+        "space": "reading-room",
+        "action": {
+          "family": "sensing",
+          "name": "lidar"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "opaque-space-id",
+      "section": "3.2",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:opaque-space-id",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "annex/opaque",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "unknown-space",
+      "section": "4.2",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:unknown-space",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "missing",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "unsupported-version",
+      "section": "7",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.9",
+        "request_id": "spp-fixture:unsupported-version",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "lobby",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "wildcard-request",
+      "section": "3.3",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "library",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:wildcard-request",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "lobby",
+        "action": {
+          "family": "movement",
+          "name": "*"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    },
+    {
+      "id": "cyclic-policy",
+      "section": "3.2",
+      "policy": {
+        "spp_version": "0.1",
+        "policy_id": "urn:spp:fixture:library",
+        "policy_version": 1,
+        "authority": {
+          "id": "urn:spp:fixture:authority"
+        },
+        "root_space": "library",
+        "default_decision": "deny",
+        "spaces": [
+          {
+            "id": "library",
+            "parent": null,
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "*"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "actor": {
+                  "types": [
+                    "delivery_robot"
+                  ]
+                },
+                "expires_in": 60
+              },
+              {
+                "action": {
+                  "family": "data",
+                  "name": "map_retain"
+                },
+                "decision": "deny"
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "permit"
+              }
+            ]
+          },
+          {
+            "id": "lobby",
+            "parent": "annex/opaque",
+            "rules": []
+          },
+          {
+            "id": "staff-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny"
+              }
+            ]
+          },
+          {
+            "id": "service-desk",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "conditional",
+                "requires": [
+                  "escort",
+                  "appointment"
+                ],
+                "expires_in": 20
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "video_capture"
+                },
+                "decision": "permit",
+                "obligations": [
+                  {
+                    "type": "data.no_retention",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "reading-room",
+            "parent": "library",
+            "rules": [
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "deny",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "movement",
+                  "name": "enter"
+                },
+                "decision": "permit",
+                "when": {
+                  "purpose": "maintenance"
+                }
+              },
+              {
+                "action": {
+                  "family": "sensing",
+                  "name": "lidar"
+                },
+                "decision": "deny",
+                "actor": {
+                  "attributes": {
+                    "mode": "quiet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "annex/opaque",
+            "parent": "lobby",
+            "rules": []
+          }
+        ]
+      },
+      "request": {
+        "spp_version": "0.1",
+        "request_id": "spp-fixture:cyclic-policy",
+        "actor": {
+          "id": "fixture:robot",
+          "type": "delivery_robot"
+        },
+        "space": "lobby",
+        "action": {
+          "family": "movement",
+          "name": "enter"
+        },
+        "context": {}
+      },
+      "verified_authorizations": []
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "inheritance": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:inheritance",
+    "decision_id": "urn:uuid:12bbf103-bf08-4cc2-93a2-fa19b323ee4c",
+    "decision": "permit",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "library",
+    "reason": "Matched policy rule at library.",
+    "requires": [],
+    "obligations": [],
+    "expires_in": 60,
+    "evaluated_at": "2026-12-04T09:55:43.388774Z"
+  },
+  "nearest-deny": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:nearest-deny",
+    "decision_id": "urn:uuid:c38193b0-46ce-40e5-86df-e8eacf29d513",
+    "decision": "deny",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "staff-room",
+    "reason": "Matched policy rule at staff-room.",
+    "requires": [],
+    "obligations": [],
+    "expires_in": 30,
+    "evaluated_at": "2026-12-04T09:55:43.390675Z"
+  },
+  "wildcard": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:wildcard",
+    "decision_id": "urn:uuid:45b330c5-effa-46ae-ad4f-e9857dd811a3",
+    "decision": "deny",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "library",
+    "reason": "Matched policy rule at library.",
+    "requires": [],
+    "obligations": [],
+    "expires_in": 30,
+    "evaluated_at": "2026-12-04T09:55:43.392463Z"
+  },
+  "conditional-missing": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:conditional-missing",
+    "decision_id": "urn:uuid:8945aca4-77ff-477c-8003-9ab653b11510",
+    "decision": "conditional",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "service-desk",
+    "reason": "Matched policy rule at service-desk.",
+    "requires": [
+      "escort",
+      "appointment"
+    ],
+    "obligations": [],
+    "expires_in": 20,
+    "evaluated_at": "2026-12-04T09:55:43.394191Z"
+  },
+  "conditional-partial": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:conditional-partial",
+    "decision_id": "urn:uuid:dfd8a9fd-e1f9-45bd-9ec2-ffdf35df6bad",
+    "decision": "conditional",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "service-desk",
+    "reason": "Matched policy rule at service-desk.",
+    "requires": [
+      "appointment"
+    ],
+    "obligations": [],
+    "expires_in": 20,
+    "evaluated_at": "2026-12-04T09:55:43.395976Z"
+  },
+  "conditional-satisfied": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:conditional-satisfied",
+    "decision_id": "urn:uuid:341947a5-4eaa-453b-b053-9004dd73974f",
+    "decision": "permit",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "service-desk",
+    "reason": "Matched policy rule at service-desk. Required authorizations are present.",
+    "requires": [],
+    "obligations": [],
+    "expires_in": 20,
+    "evaluated_at": "2026-12-04T09:55:43.397848Z"
+  },
+  "obligation-preserved": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:obligation-preserved",
+    "decision_id": "urn:uuid:e2d0a9ba-9dc0-4171-9505-d281d5dec154",
+    "decision": "permit",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "service-desk",
+    "reason": "Matched policy rule at service-desk.",
+    "requires": [],
+    "obligations": [
+      {
+        "type": "data.no_retention",
+        "value": true
+      }
+    ],
+    "expires_in": 30,
+    "evaluated_at": "2026-12-04T09:55:43.399574Z"
+  },
+  "unrelated-inheritance": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:unrelated-inheritance",
+    "decision_id": "urn:uuid:e03d32cc-0ccf-4cca-b8ff-0cdd122a1f8e",
+    "decision": "permit",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "library",
+    "reason": "Matched policy rule at library.",
+    "requires": [],
+    "obligations": [],
+    "expires_in": 30,
+    "evaluated_at": "2026-12-04T09:55:43.401289Z"
+  },
+  "default-deny": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:default-deny",
+    "decision_id": "urn:uuid:60353b28-c56b-4e81-918d-482fe5c79c0b",
+    "decision": "deny",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": null,
+    "reason": "No applicable rule; SPP 0.1 is deny by default.",
+    "requires": [],
+    "obligations": [],
+    "expires_in": 30,
+    "evaluated_at": "2026-12-04T09:55:43.403140Z"
+  },
+  "document-order": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:document-order",
+    "decision_id": "urn:uuid:317b4cf0-5b45-4e2a-be97-018cb2bd13d4",
+    "decision": "deny",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "reading-room",
+    "reason": "Matched policy rule at reading-room.",
+    "requires": [],
+    "obligations": [],
+    "expires_in": 30,
+    "evaluated_at": "2026-12-04T09:55:43.404901Z"
+  },
+  "context-fallback": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:context-fallback",
+    "decision_id": "urn:uuid:0e14616a-f308-423f-a02c-5db53290ba15",
+    "decision": "permit",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "library",
+    "reason": "Matched policy rule at library.",
+    "requires": [],
+    "obligations": [],
+    "expires_in": 60,
+    "evaluated_at": "2026-12-04T09:55:43.406662Z"
+  },
+  "actor-type": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:actor-type",
+    "decision_id": "urn:uuid:30021bb8-66eb-40a2-bc43-2e3e2bfa4de4",
+    "decision": "deny",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "library",
+    "reason": "Matched policy rule at library.",
+    "requires": [],
+    "obligations": [],
+    "expires_in": 30,
+    "evaluated_at": "2026-12-04T09:55:43.408351Z"
+  },
+  "actor-attributes": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:actor-attributes",
+    "decision_id": "urn:uuid:8177e028-fb3e-4a85-b3cc-1452bf7ef7a6",
+    "decision": "deny",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "reading-room",
+    "reason": "Matched policy rule at reading-room.",
+    "requires": [],
+    "obligations": [],
+    "expires_in": 30,
+    "evaluated_at": "2026-12-04T09:55:43.410045Z"
+  },
+  "opaque-space-id": {
+    "spp_version": "0.1",
+    "request_id": "spp-fixture:opaque-space-id",
+    "decision_id": "urn:uuid:cdd46c73-b77f-4e52-8ead-f7149e893da2",
+    "decision": "permit",
+    "policy_id": "urn:spp:fixture:library",
+    "policy_version": 1,
+    "matched_space": "library",
+    "reason": "Matched policy rule at library.",
+    "requires": [],
+    "obligations": [],
+    "expires_in": 60,
+    "evaluated_at": "2026-12-04T09:55:43.411772Z"
+  },
+  "unknown-space": {
+    "rejected": true
+  },
+  "unsupported-version": {
+    "rejected": true
+  },
+  "wildcard-request": {
+    "rejected": true
+  },
+  "cyclic-policy": {
+    "rejected": true
+  }
+}
