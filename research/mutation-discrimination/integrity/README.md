@@ -22,6 +22,12 @@ python research/mutation-discrimination/integrity/verify.py
 python research/mutation-discrimination/admission/probe_admission.py research/mutation-discrimination
 ```
 
-The verifier is read-only. It checks the two manifests' coverage, the preservation ZIP digest and member set, historical and Git-checkout hashes, the exact byte relation for each historical file, and the external ZIP hash against its archived GitHub artifact metadata. A mismatch fails verification; it does not rewrite evidence. The separate admission manifest remains unchanged. The historical manifest alone is not expected to pass directly against the Git-checkout representation; it passes against the preserved ZIP contents.
+The verifier is read-only. It checks the two manifests' coverage, the preservation ZIP digest and member set, historical and Git-checkout hashes, the exact byte relation for each historical file, and the external ZIP hash against its archived GitHub artifact metadata. A mismatch fails verification; it does not rewrite evidence. The verifier does not cover the separate admission manifest. Check it independently from the repository root using a shell with `sha256sum` (including Git Bash):
+
+```sh
+(cd research/mutation-discrimination/admission && sha256sum -c SHA256SUMS.txt)
+```
+
+All seven admission entries must pass. The historical admission manifest at `6306d6ce2229591f15ec15d914bd328da170944b` is preserved in Git; only the admission README digest was updated for the subsequent documentation clarification, not the other six admission artifacts. The historical manifest alone is not expected to pass directly against the Git-checkout representation; it passes against the preserved ZIP contents.
 
 Use a separate directory if the actual historical file bytes are needed. Do not extract over the repository. The preservation package does not establish provenance beyond the existing evidence record, does not certify authenticity by itself, and does not rerun the evaluator. Structural admission and semantic comparator agreement remain separate checks.

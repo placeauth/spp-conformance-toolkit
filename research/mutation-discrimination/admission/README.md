@@ -26,6 +26,8 @@ Before any control execution, the detached target checkout failed its historical
 
 To separate this historical transport discrepancy from admission behavior, the Foundation ran every control twice: against a detached checkout of the exact PR head, and against a separate copy of the original working archive that matches the historical manifest. Both sets of output were byte-identical. The old raw-byte manifest discrepancy is **not** remedied by structural admission; future archive custody work should preserve exact bytes in Git or explicitly distinguish original-byte and transport-normalized manifests. This verification does not claim the pinned checkout passes the original manifest.
 
+**Subsequent custody addendum:** the [historical-byte and Git-checkout integrity addendum](../integrity/README.md) preserves the original bytes separately and supplies a Git-checkout manifest. Its [verification record](../integrity/VERIFICATION.md) reports 34/34 historical entries, 35/35 Git-checkout entries, and the exact 18-identical / 16-CRLF-to-LF mapping. The historical limitation above describes the earlier checkout, not an unresolved custody discrepancy in the later preservation package. These checks remain distinct from structural admission, agreement, artifact authenticity and normative conformance.
+
 ## Independent execution
 
 Environment: Python 3.11.9 (MSC v.1938 64-bit AMD64), Windows-10-10.0.26300-SP0, AMD64, isolated existing reproduction virtual environment; no additional dependencies were installed. Installed versions: attrs 24.2.0, jsonschema 4.23.0, jsonschema-specifications 2024.10.1, PyYAML 6.0.2, referencing 0.35.1, rpds-py 0.20.1. The admission code itself uses no third-party packages.
@@ -57,7 +59,13 @@ From an isolated clone of this research branch, use Python 3.11:
 python research/mutation-discrimination/admission/probe_admission.py research/mutation-discrimination
 ```
 
-For the exact original verification, check out the target and contributor revisions independently in separate directories, and pass the target's research archive path to the contributor's probe. The original-byte repeat requires an independently preserved original archive matching the historical manifest; a fresh checkout alone is insufficient. Check the exit status and compare all ten records with the raw output files. The separate `SHA256SUMS.txt` in this directory covers the newly added verification artifacts only.
+For the exact original verification, check out the target and contributor revisions independently in separate directories, and pass the target's research archive path to the contributor's probe. The original-byte repeat requires an independently preserved original archive matching the historical manifest; a fresh checkout alone is insufficient. Check the exit status and compare all ten records with the raw output files. The separate `SHA256SUMS.txt` in this directory covers the admission verification artifacts, including this README. Verify it separately from the historical/Git-checkout integrity verifier; from the repository root in a shell with `sha256sum` (including Git Bash):
+
+```sh
+(cd research/mutation-discrimination/admission && sha256sum -c SHA256SUMS.txt)
+```
+
+All seven entries must pass. This is a read-only byte-integrity check, not an execution or authenticity claim. The pre-review manifest and README are preserved at PR head `6306d6ce2229591f15ec15d914bd328da170944b`; the current manifest changes only this README's digest to account for the documentation update. The other six digests and artifacts remain unchanged.
 
 ## Integration decision
 
